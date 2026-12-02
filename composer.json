@@ -1,0 +1,80 @@
+{
+    "name": "querybudget/laravel-query-budget-guard",
+    "description": "Fail a request or test when it goes over its query budget, runs duplicate queries, or triggers N+1 loading.",
+    "keywords": [
+        "laravel",
+        "eloquent",
+        "performance",
+        "n-plus-one",
+        "queries",
+        "database",
+        "testing",
+        "pest",
+        "phpunit",
+        "middleware"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "illuminate/contracts": "^11.0|^12.0|^13.0",
+        "illuminate/database": "^11.0|^12.0|^13.0",
+        "illuminate/http": "^11.0|^12.0|^13.0",
+        "illuminate/routing": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0",
+        "illuminate/view": "^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.18",
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "pestphp/pest": "^3.0|^4.0"
+    },
+    "suggest": {
+        "pestphp/pest": "Enables the toStayWithinQueryBudget() family of expectations."
+    },
+    "autoload": {
+        "psr-4": {
+            "QueryBudgetGuard\\": "src/"
+        },
+        "files": [
+            "src/Testing/pest-expectations.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "QueryBudgetGuard\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "test:coverage": "pest --coverage --min=90",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "format": "pint",
+        "format:check": "pint --test",
+        "preview": "pest tests/Preview",
+        "check": [
+            "@format:check",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "QueryBudgetGuard\\QueryBudgetServiceProvider"
+            ],
+            "aliases": {
+                "QueryBudget": "QueryBudgetGuard\\Facades\\QueryBudget"
+            }
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

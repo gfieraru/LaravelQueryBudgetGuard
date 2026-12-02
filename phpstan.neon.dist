@@ -1,0 +1,17 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: max
+    paths:
+        - src
+    tmpDir: build/phpstan
+    ignoreErrors:
+        # The PHPUnit trait is only used by consumers' test cases.
+        - identifier: trait.unused
+        # Package views ("query-budget::...") are registered at runtime by the
+        # service provider, so Larastan cannot see that they exist.
+        -
+            identifier: argument.type
+            message: '#expects view-string, string given#'
+            path: src/Ui/Renderer.php
