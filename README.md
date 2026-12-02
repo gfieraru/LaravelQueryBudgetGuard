@@ -49,15 +49,14 @@ Requires PHP 8.2+ and Laravel 11, 12 or 13.
 8. [How detection works](#how-detection-works)
 9. [Production](#production)
 10. [Security](#security)
-11. [How it compares](#how-it-compares)
-12. [Testing this package](#testing-this-package)
+11. [Testing this package](#testing-this-package)
 
 ---
 
 ## Install
 
 ```bash
-composer require querybudget/laravel-query-budget-guard --dev
+composer require gfieraru/laravel-query-budget-guard --dev
 ```
 
 The service provider is discovered automatically. Optionally publish the config:
@@ -485,25 +484,6 @@ Found a vulnerability? See [SECURITY.md](SECURITY.md).
 
 ---
 
-## How it compares
-
-| | This package | [phpunit-query-count-assertions](https://github.com/mattiasgeniar/phpunit-query-count-assertions) | [laravel-query-detector](https://github.com/beyondcode/laravel-query-detector) | Debugbar / Telescope |
-|---|:---:|:---:|:---:|:---:|
-| Test assertions (PHPUnit) | ✓ | ✓ | – | – |
-| Pest expectations | ✓ | – | – | – |
-| Route middleware with budgets | ✓ | – | – | – |
-| N+1 without lazy-loading hooks | ✓ | – | – | – |
-| Duplicate queries | ✓ | ✓ | – | shown, not enforced |
-| Full table scans (missing indexes) | ✓ | ✓ | – | – |
-| Slow queries | ✓ | – | – | shown, not enforced |
-| In-browser UI | badge + report | – | alert | full UI |
-| Fails CI | ✓ | ✓ | – | – |
-
-Use Debugbar or Telescope to *explore* queries; use this to *enforce* limits
-and get told exactly what to fix.
-
----
-
 ## Testing this package
 
 ```bash
@@ -542,7 +522,7 @@ QB_LIVE_DB=pgsql DB_PASSWORD=secret vendor/bin/pest --group=live-db
 ```
 
 ```bash
-composer require querybudget/laravel-query-budget-guard:@dev --dev
+composer require gfieraru/laravel-query-budget-guard:@dev --dev
 ```
 
 Add the middleware globally (see above), open a page that lists models with a
@@ -556,6 +536,10 @@ click it.
 Pull requests are welcome. Please run `composer check` before opening one and
 add a test for any behaviour change. See [CHANGELOG.md](CHANGELOG.md).
 
+## Credits
+
+Created and maintained by Gabriel Fieraru.
+
 ## License
 
-MIT. See [LICENSE.md](LICENSE.md).
+MIT © Gabriel Fieraru. See [LICENSE.md](LICENSE.md).

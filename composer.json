@@ -1,5 +1,5 @@
 {
-    "name": "querybudget/laravel-query-budget-guard",
+    "name": "gfieraru/laravel-query-budget-guard",
     "description": "Fail a request or test when it goes over its query budget, runs duplicate queries, or triggers N+1 loading.",
     "keywords": [
         "laravel",
@@ -14,7 +14,18 @@
         "middleware"
     ],
     "type": "library",
+    "homepage": "https://github.com/gfieraru/laravel-query-budget-guard",
     "license": "MIT",
+    "authors": [
+        {
+            "name": "Gabriel Fieraru",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/gfieraru/laravel-query-budget-guard/issues",
+        "source": "https://github.com/gfieraru/laravel-query-budget-guard"
+    },
     "require": {
         "php": "^8.2",
         "illuminate/contracts": "^11.0|^12.0|^13.0",
