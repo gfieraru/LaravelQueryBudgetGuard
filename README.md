@@ -28,7 +28,7 @@ queries, full table scans (missing indexes).
 - 🧪 **In tests:** PHPUnit assertions and Pest expectations.
 - 🛣️ **On routes:** middleware that fails, logs or reports a request.
 
-Requires PHP 8.2+ and Laravel 11, 12 or 13.
+Requires PHP 8.2+ and Laravel 12 or 13.
 
 > **Built for local development and CI.** It is on only when `APP_ENV` is
 > `local` or `testing`. On staging, production or any other environment it is
@@ -502,7 +502,7 @@ vendor/bin/pest tests/Feature/MiddlewareTest.php   # one file
 vendor/bin/pest --filter="N+1"                     # by name
 ```
 
-GitHub Actions runs the suite on PHP 8.2 to 8.5 against Laravel 11, 12 and 13,
+GitHub Actions runs the suite on PHP 8.2 to 8.5 against Laravel 12 and 13,
 with the lowest and the latest dependency versions.
 
 Table-scan detection runs end to end against SQLite in the main suite. A

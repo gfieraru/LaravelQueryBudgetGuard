@@ -53,3 +53,6 @@ All notable changes to this project are documented here. The format follows
   returned-row estimate was used, so a scan of a large table for one row was
   never flagged.
 - CI job running table-scan detection against live MySQL and PostgreSQL.
+- Requires Laravel 12 or 13. Laravel 11 is end of life and every 11.x release
+  has open security advisories, so current Composer refuses to install it
+  (the code itself still passed the full suite on Laravel 11.57.2).
